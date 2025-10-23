@@ -1,0 +1,13 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  # This is no longer needed because our login page is now index.html
+  # We keep the file simple and robust.
+
+[[redirects]]
+  # This rule correctly handles the Deriv OAuth callback.
+  from = "/oauth-callback"
+  to = "/.netlify/functions/auth-callback"
+  status = 200
